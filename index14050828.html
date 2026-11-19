@@ -12559,7 +12559,7 @@ function renderAboutFromData(a){
   var fh = '';
   feats.forEach(function(f){ fh += '<div class="feature-item ' + (f.d?'done':'pending') + '"><span>' + (f.d?'✅':'⏳') + '</span><span>' + esc(f.t||'') + '</span></div>'; });
   if($('featureList')) $('featureList').innerHTML = fh;
-  if($('aboutInfoTable')) $('aboutInfoTable').innerHTML = '<tr><td>سازنده</td><td>' + esc(a.builder||'حسن حاجی قاسمی') + '</td></tr><tr><td>گروه</td><td>' + esc(a.team||'گروه هنری اقاقیا') + '</td></tr><tr><td>پلتفرم</td><td>' + esc(a.platform||'ACIN') + '</td></tr><tr><td>نسخه</td><td><code>v' + esc(a.version||APP_VERSION) + '</code></td></tr><tr><td>آخرین بروزرسانی</td><td>' + toFa(a.updated_at||'—') + '</td></tr>';
+  if($('aboutInfoTable')) $('aboutInfoTable').innerHTML = '<tr><td>سازنده</td><td>' + esc(a.builder||'امیر حاجی قاسمی') + '</td></tr><tr><td>گروه</td><td>' + esc(a.team||'گروه هنری اقاقیا') + '</td></tr><tr><td>پلتفرم</td><td>' + esc(a.platform||'ACIN') + '</td></tr><tr><td>نسخه</td><td><code>v' + esc(a.version||APP_VERSION) + '</code></td></tr><tr><td>آخرین بروزرسانی</td><td>' + toFa(a.updated_at||'—') + '</td></tr>';
   if($('aboutContacts')) $('aboutContacts').innerHTML = '<a class="contact-bubble" href="tel:' + esc(a.phone||'09364481442') + '"><span>📞</span><span>' + toFa(a.phone||'09364481442') + '</span></a><a class="contact-bubble" href="' + (a.website||'https://ncnn.ir') + '" target="_blank"><span>🌐</span><span>' + esc((a.website||'ncnn.ir').replace(/https?:\/\//,'')) + '</span></a>';
 }
 
