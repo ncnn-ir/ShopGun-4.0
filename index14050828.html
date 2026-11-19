@@ -8,13 +8,13 @@
 <meta name="application-name" content="ShopGun">
 <meta name="apple-mobile-web-app-title" content="ShopGun">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ShopGun — شاپگان v13.1</title>
+<title>ShopGun — شاپگان v4.1</title>
 <link rel="manifest" href="./manifest.json">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
 /* ═══════════════════════════════════════════════════════
-   ShopGun v13.1 — CSS (کامل، بدون تغییر ساختاری)
+   ShopGun v4.1 — CSS (کامل، بدون تغییر ساختاری)
    فیکس‌های #33 #37 #40 در انتها (PRODUCTION FIXES)
    ═══════════════════════════════════════════════════════ */
 
@@ -4682,7 +4682,7 @@ button.of5-close[onclick*="openTextParser"] {
 <footer class="app-footer">
   <div class="brand">ShopGun</div>
   <div class="f-center">توسعه <a onclick="switchTab('about')">گروه هنری اقاقیا</a> · ۱۳۸۸–<span id="footerYear">۱۴۰۵</span></div>
-  <div class="f-right">ACIN · v<span id="footerVersion">13.1</span></div>
+  <div class="f-right">ACIN · v<span id="footerVersion">4.1</span></div>
 </footer>
 
 <script>
@@ -4690,12 +4690,12 @@ button.of5-close[onclick*="openTextParser"] {
 (function(){
 
 /* ═══════════════════════════════════════════════════════════
-   ShopGun v13.1 — JavaScript Foundation
+   ShopGun v4.1 — JavaScript Foundation
    Fixes: #1, #2, #4, #5, #9, #13, #15, #38
    ═══════════════════════════════════════════════════════════ */
 
 /* ─────────── CONSTANTS ─────────── */
-var APP_VERSION = '13.1';
+var APP_VERSION = '4.1';
 var PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 var ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 var STORAGE_PREFIX = 'mj_';
@@ -4745,7 +4745,13 @@ var STATUSES = [
   {id:'postal',name:'سامانه پستی',icon:'📮'},
   {id:'delivered',name:'تحویل شده',icon:'✅'}
 ];
-var DEFAULT_VERSIONS = [{v:'13.1',date:'1405/08/07',badge:'آخرین',current:true,changes:[
+var DEFAULT_VERSIONS = [{v:'4.1',date:'1405/08/28',badge:'آخرین',current:true,changes:[
+  'بازطراحی پنجره جزئیات سفارش و مسیر ارسال',
+  'انتقال کد رهگیری به اطلاعات گیرنده و یکپارچه‌سازی تاریخچه تغییرات',
+  'بازطراحی پنجره محصول، گالری تعاملی و تاریخچه قیمت',
+  'یکپارچه‌سازی فونت، راست‌چین، جدول‌ها و نمایش مبلغ',
+  'اصلاحات پایداری و واکنش‌گرایی'
+]},{v:'13.1',date:'1405/08/07',badge:'آرشیو',current:false,changes:[
   '✅ سیستم Tombstone — حذف دائمی، بدون برگشت پس از sync',
   '✅ شماره سفارش امن بر اساس سقف سرور (رفع UNIQUE)',
   '✅ ذخیره‌سازی هوشمند: IDB برای حجیم‌ها، LS برای کوچک‌ها',
@@ -12553,7 +12559,7 @@ function renderAboutFromData(a){
   var fh = '';
   feats.forEach(function(f){ fh += '<div class="feature-item ' + (f.d?'done':'pending') + '"><span>' + (f.d?'✅':'⏳') + '</span><span>' + esc(f.t||'') + '</span></div>'; });
   if($('featureList')) $('featureList').innerHTML = fh;
-  if($('aboutInfoTable')) $('aboutInfoTable').innerHTML = '<tr><td>سازنده</td><td>' + esc(a.builder||'حسن حاجی قاسمی') + '</td></tr><tr><td>گروه</td><td>' + esc(a.team||'گروه هنری اقاقیا') + '</td></tr><tr><td>پلتفرم</td><td>' + esc(a.platform||'ACIN') + '</td></tr><tr><td>نسخه</td><td><code>v' + esc(a.version||APP_VERSION) + '</code></td></tr><tr><td>آخرین بروزرسانی</td><td>' + toFa(a.updated_at||'—') + '</td></tr>';
+  if($('aboutInfoTable')) $('aboutInfoTable').innerHTML = '<tr><td>سازنده</td><td>' + esc(a.builder||'امیر حاجی قاسمی') + '</td></tr><tr><td>گروه</td><td>' + esc(a.team||'گروه هنری اقاقیا') + '</td></tr><tr><td>پلتفرم</td><td>' + esc(a.platform||'ACIN') + '</td></tr><tr><td>نسخه</td><td><code>v' + esc(APP_VERSION) + '</code></td></tr><tr><td>آخرین بروزرسانی</td><td>' + toFa(a.updated_at||'—') + '</td></tr>';
   if($('aboutContacts')) $('aboutContacts').innerHTML = '<a class="contact-bubble" href="tel:' + esc(a.phone||'09364481442') + '"><span>📞</span><span>' + toFa(a.phone||'09364481442') + '</span></a><a class="contact-bubble" href="' + (a.website||'https://ncnn.ir') + '" target="_blank"><span>🌐</span><span>' + esc((a.website||'ncnn.ir').replace(/https?:\/\//,'')) + '</span></a>';
 }
 
@@ -14036,7 +14042,7 @@ function updateOrderSaveBtn(){
 }
 
 function updateOrderStatusBar(){
-  /* فایل v13.1 از of5-topbar استفاده می‌کند، پس osbName/osbBalloons نداریم */
+  /* فایل v4.1 از of5-topbar استفاده می‌کند، پس osbName/osbBalloons نداریم */
   var osbName = $('osbName');
   if(osbName){
     var nameEl = $('orderCustomer');
@@ -24307,6 +24313,103 @@ document.head.appendChild(printCss);
 ['torobSetStatus','torobLog','updateBulkBar','bsUpdateProgress','sgOrderMoneyBreakdown','printOrdersWithFilters'].forEach(function(k){
   if(typeof W[k]==='function')return;
 });
+
+(function(){
+ var W=window,S=W.state;if(!S)return;
+ var $=function(id){return document.getElementById(id);};
+ var E=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+ var F=function(v){return W.toFa?W.toFa(v):String(v==null?'':v);};
+ var M=function(v){return F(W.fmtNum?W.fmtNum(Number(v)||0):Math.round(Number(v)||0).toLocaleString('en-US'));};
+ var ST=W.STATUSES||[{id:'pending',name:'ثبت سفارش'},{id:'final-check',name:'چک نهایی'},{id:'courier',name:'تحویل پیک'},{id:'postal',name:'سامانه پستی'},{id:'delivered',name:'تحویل شده'}];
+ var SN=function(id){var x=ST.find(function(z){return z.id===id;});return x?x.name:(id||'—');};
+ var DT=function(o){return String(o.persianDate||o.createdAt||o.created_at||o.date||'—');};
+ var LOC=function(o){
+  var p=String(o.province||o.receiverProvince||''),c=String(o.city||o.receiverCity||''),a=String(o.address||o.shippingAddress||o.receiverAddress||'');
+  var ps=['آذربایجان شرقی','آذربایجان غربی','اردبیل','اصفهان','البرز','ایلام','بوشهر','تهران','چهارمحال و بختیاری','خراسان جنوبی','خراسان رضوی','خراسان شمالی','خوزستان','زنجان','سمنان','سیستان و بلوچستان','فارس','قزوین','قم','کردستان','کرمان','کرمانشاه','کهگیلویه و بویراحمد','گلستان','گیلان','لرستان','مازندران','مرکزی','هرمزگان','همدان','یزد'];
+  if(!p)ps.some(function(x){if(a.indexOf(x)>=0){p=x;return true;}return false;});
+  if(!c&&p&&a.indexOf(p)>=0)c=a.slice(a.indexOf(p)+p.length).replace(/^[\s،\-–]+/,'').split(/[،,\-–]/)[0].trim();
+  if(p)a=a.replace(p,'').replace(/^[\s،\-–]+/,'');if(c&&a.indexOf(c)===0)a=a.slice(c.length).replace(/^[\s،\-–]+/,'');
+  return {p:p,c:c,a:a,d:[p,c,a].filter(Boolean).join('، ')||'مقصد ثبت نشده'};
+ };
+ var css=document.createElement('style');css.id='sg41-css';
+ css.textContent=[
+ '#productDetailModal>.modal{width:min(1160px,calc(100vw - 18px));max-width:1160px!important}',
+ '.sg41-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--bg-card)}.sg41-table{width:100%;min-width:650px;border-collapse:separate;border-spacing:0;direction:rtl;font:inherit;font-size:11px}.sg41-table th{position:sticky;top:0;z-index:3;background:var(--bg-input);color:var(--primary);text-align:right;padding:9px;white-space:nowrap}.sg41-table td{padding:8px 9px;text-align:right;border-top:1px solid var(--border)}',
+ '.sg41-money{display:inline-flex;direction:rtl;align-items:center;gap:6px;white-space:nowrap;font-weight:900}.sg41-money b{direction:ltr;unicode-bidi:isolate}.sg41-money small{font-size:10px;color:var(--text-2)}',
+ '.sg41-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.sg41-info{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg-card);font-size:11px}.sg41-info th{padding:8px;background:var(--bg-input);color:var(--primary);text-align:right}.sg41-info td{padding:8px 10px;border-top:1px solid var(--border);line-height:1.8;overflow-wrap:anywhere}.sg41-info td:first-child{width:82px;color:var(--text-2);font-size:10px;font-weight:800;white-space:nowrap}',
+ '.sg41-map{height:175px;border:1px solid var(--border);border-radius:11px;overflow:hidden;margin:8px 0}.sg41-map iframe{width:100%;height:100%;border:0}.sg41-route{margin:20px 8px 14px;padding-top:15px}.sg41-line{height:5px;background:var(--border);border-radius:8px;position:relative;direction:rtl}.sg41-fill{height:100%;background:linear-gradient(90deg,#0B5D4F,#D4AF37);border-radius:8px}.sg41-pin{position:absolute;top:50%;transform:translate(50%,-50%);width:13px;height:13px;border:3px solid var(--bg-card);border-radius:50%;background:var(--primary)}.sg41-balloon{position:absolute;bottom:18px;right:50%;transform:translateX(50%);white-space:nowrap;background:var(--primary);color:#17130a;border-radius:8px;padding:3px 8px;font-size:10px;font-weight:900}.sg41-labels{display:flex;justify-content:space-between;margin-top:9px;color:var(--text-2);font-size:10px}',
+ '.sg41-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 7px;color:var(--primary);font-size:12px;font-weight:900}.sg41-date{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 11px;margin:9px 0;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;font-size:11px}',
+ '.sg41-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:8px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}.sg41-hero h3{margin:0;font-size:14px;line-height:1.7}.sg41-update{display:flex;align-items:center;gap:9px;padding:7px 10px;margin:8px 0;border:1px solid var(--border);border-radius:9px;background:var(--bg-input)}.sg41-update strong{font-size:25px;color:var(--primary)}.sg41-update span{font-size:10px;color:var(--text-2)}.sg41-chart{display:block;width:100%;height:165px;margin:8px 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input)}',
+ '.sg41-gallery #sg-gallery-main{transition:filter .2s,opacity .2s,transform .2s;touch-action:pan-y}.price-input-wrapper .price-suffix{left:10px!important;right:auto!important}.table-container table{direction:rtl}.table-container thead th{position:sticky;top:0;z-index:4;text-align:right!important;white-space:nowrap}.table-container tbody td{text-align:right}',
+ '@media(max-width:680px){.sg41-grid{grid-template-columns:1fr}.sg41-map{height:145px}#productDetailModal>.modal{width:calc(100vw - 10px);margin:5px}}'
+ ].join('');document.head.appendChild(css);
+
+ /* Version timeline: preserve old entries, add 4.1 and show it in About. */
+ var vh=Array.isArray(S.versionHistory)?S.versionHistory:[];
+ if(!vh.some(function(v){return String(v.v||v.version)==='4.1';})){
+  vh.forEach(function(v){v.current=false;});
+  vh.unshift({v:'4.1',date:'1405/08/28',badge:'آخرین',current:true,changes:[
+   'بازطراحی پنجره جزئیات سفارش با نقشه مسیر نیشابور تا مقصد و نوار پیشرفت وضعیت',
+   'انتقال کد رهگیری به جدول گیرنده و افزودن پیوند مستقیم رهگیری مرسوله',
+   'ادغام تاریخچه وضعیت سفارش و رویدادهای پستی در تاریخچه تغییرات',
+   'بازطراحی پنجره محصول، گالری تعاملی، زوم لمسی و نمودار تاریخچه قیمت',
+   'تکمیل جدول سفارش‌های مرتبط با تاریخ، مبلغ، تلفن و شهر',
+   'یکپارچه‌سازی فونت، راست‌چین، جدول‌ها و جایگاه تومان',
+   'اصلاحات پایداری و واکنش‌گرایی'
+  ]});S.versionHistory=vh;try{if(W.persist)W.persist('version_history',vh);else W.safeStore('version_history',JSON.stringify(vh));}catch(e){}
+ }else vh.forEach(function(v){v.current=String(v.v||v.version)==='4.1';});
+ var renderVersions=function(){var h='<div class="sg41-table-wrap"><table class="sg41-table"><thead><tr><th>نسخه</th><th>تاریخ</th><th>وضعیت</th><th>تغییرات</th></tr></thead><tbody>';(S.versionHistory||[]).slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));}).forEach(function(v){h+='<tr><td><b>v'+E(v.v||v.version)+'</b></td><td>'+E(W.toFaDate?W.toFaDate(v.date||''):v.date||'')+'</td><td>'+(v.current?'نسخه فعلی':'آرشیو')+'</td><td>'+((v.changes||[]).map(function(x){return '<div style="line-height:1.8">• '+E(x)+'</div>';}).join(''))+'</td></tr>';});h+='</tbody></table></div>';['versionTimeline','versionTimelineAbout'].forEach(function(id){var el=$(id);if(el)el.innerHTML=h;});};
+ renderVersions();W.renderVersionTable=renderVersions;
+
+ /* Ensure font picker visual state matches the saved/applying font. */
+ if(typeof W.sgApplyFont==='function'){var oldFont=W.sgApplyFont;W.sgApplyFont=function(n){if(!n)return;oldFont(n);var g=$('sg-font-grid');if(g)Array.prototype.forEach.call(g.querySelectorAll('button'),function(b){var on=(b.getAttribute('onclick')||'').indexOf("'"+n+"'")>=0;b.style.borderColor=on?'var(--primary)':'var(--border)';b.style.background=on?'rgba(212,175,55,.15)':'var(--bg-card)';});};var sf=W.safeRead?W.safeRead('table_font_family','Vazirmatn'):'Vazirmatn';if(sf)W.sgApplyFont(sf);}
+
+ /* Order event history modal. */
+ if(!$('sg41HistoryModal')){var hm=document.createElement('div');hm.className='modal-overlay';hm.id='sg41HistoryModal';hm.innerHTML='<div class="modal" style="max-width:740px"><div class="modal-header"><h2>تاریخچه تغییرات سفارش</h2><button class="modal-close" onclick="document.getElementById(\'sg41HistoryModal\').classList.remove(\'active\')">✕</button></div><div class="modal-body" id="sg41HistoryBody"></div></div>';document.body.appendChild(hm);}
+ W.sg41ShowHistory=function(num){var o=S.orders.find(function(x){return String(x.orderNum)===String(num);});if(!o)return;var a=[];(o.statusHistory||[]).forEach(function(x){a.push({date:x.date,label:'وضعیت سفارش: '+SN(x.status),detail:x.note||'',ts:Number(x.ts)||0});});(o.postalTracking||[]).forEach(function(x){a.push({date:x.date,label:x.status||x.title||'رویداد پستی',detail:x.description||x.location||'',tracking:x.tracking||x.trackingCode||'',ts:Number(x.ts)||0});});a.sort(function(x,y){return (y.ts-x.ts)||String(y.date).localeCompare(String(x.date));});var h='<div class="sg41-date"><b>سفارش #'+F(o.orderNum)+'</b><span>'+E(DT(o))+'</span></div>';if(!a.length)h+='<div style="padding:25px;text-align:center;color:var(--text-2)">تاریخچه‌ای ثبت نشده است.</div>';a.forEach(function(x){h+='<div style="padding:9px 0;border-bottom:1px solid var(--border)"><b>'+E(x.label)+'</b><div style="font-size:10px;color:var(--text-2)">'+E(x.date||'تاریخ نامشخص')+'</div>'+ (x.detail?'<div>'+E(x.detail)+'</div>':'')+(x.tracking?'<div dir="ltr">'+E(x.tracking)+'</div>':'')+'</div>';});$('sg41HistoryBody').innerHTML=h;$('sg41HistoryModal').classList.add('active');};
+
+ /* Rebuild order popup. */
+ W.viewOrder=function(num){
+  var o=S.orders.find(function(x){return String(x.orderNum)===String(num);});if(!o){if(W.toast)W.toast('سفارش پیدا نشد','error');return;}S.viewingOrder=num;
+  var d=LOC(o),ix=ST.findIndex(function(x){return x.id===(o.status||'pending');});if(ix<0)ix=0;var pct=Math.round(ix/Math.max(1,ST.length-1)*100);
+  var head=$('orderViewHeaderContent');if(head)head.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;width:100%"><b style="color:#201a0c">'+E(o.customer||'—')+' · #'+F(o.orderNum)+'</b><b style="color:#201a0c;font-size:11px">'+E(SN(o.status))+'</b><button onclick="window.closeOrderView()" style="border:0;border-radius:50%;width:29px;height:29px">✕</button></div>';
+  var query='Nishapur, Iran'+(d.d!=='مقصد ثبت نشده'?' to '+d.d+', Iran':'');
+  var h='<div class="sg41-head"><span>مسیر ارسال</span><small>مبدأ: نیشابور</small></div><div class="sg41-map"><iframe title="نقشه مسیر سفارش" loading="lazy" src="https://maps.google.com/maps?output=embed&q='+encodeURIComponent(query)+'"></iframe></div>';
+  h+='<div class="sg41-route"><div class="sg41-line"><div class="sg41-fill" style="width:'+pct+'%"></div><i class="sg41-pin" style="right:'+pct+'%"><b class="sg41-balloon">'+E(SN(o.status))+'</b></i></div><div class="sg41-labels"><span>نیشابور · مبدأ</span><span>'+E(d.d)+'</span></div></div>';
+  var tr=String(o.trackingCode||o.tracking_code||'').trim(),pc=String(o.postalCode||o.postal_code||'').trim();
+  var customer='<table class="sg41-info"><thead><tr><th colspan="2">مشخصات مشتری</th></tr></thead><tbody><tr><td>نام</td><td>'+E(o.customer||'—')+'</td></tr><tr><td>تلفن</td><td dir="ltr" style="text-align:right">'+F(o.phone||'—')+'</td></tr>';
+  if(tr)customer+='<tr><td>رهگیری</td><td><b dir="ltr">'+F(tr)+'</b> <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://tracking.post.ir/?id='+encodeURIComponent(tr)+'" style="text-decoration:none">پیگیری مرسوله ↗</a></td></tr>';customer+='</tbody></table>';
+  var recipient='<table class="sg41-info"><thead><tr><th colspan="2">اطلاعات گیرنده</th></tr></thead><tbody><tr><td>استان / شهر</td><td>'+E([d.p,d.c].filter(Boolean).join('، ')||'—')+'</td></tr><tr><td>آدرس</td><td>'+E(d.a||'—')+'</td></tr><tr><td>کدپستی</td><td>'+E(pc||'—')+'</td></tr></tbody></table>';
+  h+='<div class="sg41-head">اطلاعات مشتری و گیرنده</div><div class="sg41-grid">'+customer+recipient+'</div><div class="sg41-date"><b>تاریخ ثبت سفارش</b><span>'+E(DT(o))+'</span></div>';
+  try{if(W.sgOrderMoneyBreakdown)h+=W.sgOrderMoneyBreakdown(o);else{var sum=(o.products||[]).reduce(function(s,p){return s+(Number(p.price)||0)*(Number(p.quantity)||1);},0);h+='<div class="sg41-date"><b>مبلغ کل</b><span class="sg41-money"><small>تومان</small><b>'+M(sum)+'</b></span></div>';}}catch(e){}
+  h+='<div style="display:flex;justify-content:flex-end;margin:8px 0 14px"><button class="btn btn-outline btn-sm" onclick="window.sg41ShowHistory(\''+E(o.orderNum)+'\')">تاریخچه تغییرات و سوابق پستی</button></div><div class="sg41-head">محصولات سفارش</div>';
+  (o.products||[]).forEach(function(p,i){var pr=S.products.find(function(x){return (p.sku&&String(x.sku)===String(p.sku))||(!p.sku&&x.title===p.title);});var im=pr&&pr.image?'<img src="'+E(W.fixImageUrl?W.fixImageUrl(pr.image):pr.image)+'" style="width:46px;height:46px;object-fit:cover;border-radius:8px">':'<div style="width:46px;height:46px;border-radius:8px;background:var(--bg-input);display:grid;place-items:center">◇</div>';h+='<div onclick="window.showProductDetailFromOrder(\''+E(o.orderNum)+'\','+i+')" style="display:flex;align-items:center;gap:9px;padding:9px;margin:6px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:9px;cursor:pointer">'+im+'<b style="flex:1;font-size:11px">'+E(p.title||'محصول')+'</b><span class="sg41-money"><small>تومان</small><b>'+M((Number(p.price)||0)*(Number(p.quantity)||1))+'</b></span></div>';});
+  h+='<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-outline btn-sm" onclick="window.printSingleLabel(\''+E(o.orderNum)+'\')">چاپ برچسب</button><button class="btn btn-outline btn-sm" onclick="window.issueCertFromOrder(\''+E(o.orderNum)+'\')">شناسنامه</button><button class="btn btn-warn btn-sm" onclick="window.cycleOrderStatus(\''+E(o.orderNum)+'\');window.viewOrder(\''+E(o.orderNum)+'\')">تغییر وضعیت</button></div>';
+  $('orderViewBody').innerHTML=h;$('orderViewModal').classList.add('active');
+ };
+
+ /* Enhance the existing product popup while retaining original data mapping. */
+ var oldPopup=W.showProductPopup;
+ if(typeof oldPopup==='function')W.showProductPopup=function(matched,p){
+  var data=matched||p||{};W._sg41Product=data;oldPopup(matched,p);var body=$('productDetailBody');if(!body)return;var info=$('sg-prod-panel-info'),hp=$('sg-prod-panel-history'),op=$('sg-prod-panel-orders');
+  var hero=document.createElement('div');hero.className='sg41-hero';hero.innerHTML='<h3>'+E(data.title||data.name||'محصول')+'</h3><strong class="sg41-money" style="color:var(--primary)"><small>تومان</small><b>'+M(data.price)+'</b></strong>';if(info){var quick=info.querySelector('.sg-prod-quick-meta');info.insertBefore(hero,quick||info.firstChild);
+   var upd=data.updatedAt||data.updated_at||data.date_modified;if(upd){var dt=new Date(upd),day='—',label=String(upd);if(!isNaN(dt.getTime()))try{day=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric'}).format(dt);label=W.persianDateShort?W.persianDateShort(dt):dt.toLocaleDateString('fa-IR');}catch(e){}var el=document.createElement('div');el.className='sg41-update';el.innerHTML='<strong>'+E(day)+'</strong><span>آخرین بروزرسانی<br><b>'+E(label)+'</b></span>';info.insertBefore(el,quick||hero.nextSibling);}
+   var metal=(S.metals||[]).find(function(x){return String(x.name||'').toLowerCase()===String(data.metal||'').toLowerCase()||String(x.en||'').toLowerCase()===String(data.metal||'').toLowerCase();});var mc=Array.prototype.find.call(info.querySelectorAll('.sg-prod-spec-card'),function(x){return (x.textContent||'').indexOf('فلز')>=0;});if(mc&&metal&&metal.image&&!mc.querySelector('img')){var mi=document.createElement('img');mi.className='sg41-spec-image';mi.src=E(W.fixImageUrl?W.fixImageUrl(metal.image):metal.image);mc.insertBefore(mi,mc.firstChild);}
+   var extra=[];[['برلیان',data.brilliant||data.diamondCount||data.diamond_count],['مخراج‌کاری',data.settingType||data.handmadeSetting||data.handmade],['حکاکی',data.engraving||data.engravingText]].forEach(function(x){if(x[1])extra.push(x);});if(extra.length){var ex=document.createElement('div');ex.className='sg-prod-quick-meta';ex.innerHTML=extra.map(function(x){return '<div class="sg-prod-quick-item"><span>'+E(x[0])+'</span><b>'+E(x[1])+'</b></div>';}).join('');info.appendChild(ex);}
+  }
+  var img=$('sg-gallery-main');if(img){var frame=img.parentElement;if(frame)frame.classList.add('sg41-gallery');img.setAttribute('draggable','false');img.ondblclick=function(){img.classList.toggle('sg-zoomed');};var sx=0,pinch=0,scale=1;if(frame&&!frame.dataset.sg41){frame.dataset.sg41='1';frame.addEventListener('touchstart',function(e){if(e.touches.length===2){var x=e.touches[0].clientX-e.touches[1].clientX,y=e.touches[0].clientY-e.touches[1].clientY;pinch=Math.hypot(x,y);}else if(e.touches.length===1)sx=e.touches[0].clientX;},{passive:true});frame.addEventListener('touchmove',function(e){if(e.touches.length===2&&pinch){var x=e.touches[0].clientX-e.touches[1].clientX,y=e.touches[0].clientY-e.touches[1].clientY,z=Math.hypot(x,y);scale=Math.max(1,Math.min(3,scale*z/pinch));pinch=z;img.style.transform='scale('+scale+')';e.preventDefault();}},{passive:false});frame.addEventListener('touchend',function(e){if(!e.touches.length){pinch=0;if(sx){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>55&&W.sgGalleryNav)W.sgGalleryNav(dx<0?1:-1);sx=0;}}},{passive:true});}}
+  if(hp){var hist=Array.isArray(data.priceHistory)?data.priceHistory.slice():[],key=data.sku||data.torobProductId;if(S.torob&&S.torob.priceHistory&&Array.isArray(S.torob.priceHistory[key]))S.torob.priceHistory[key].forEach(function(x){hist.push({price:x.price,oldPrice:x.oldPrice,date:x.date,ts:x.ts,channel:'torob'});});if(Array.isArray(data.basalamPriceHistory))data.basalamPriceHistory.forEach(function(x){hist.push({price:x.price,oldPrice:x.oldPrice,date:x.date,ts:x.ts,channel:'basalam'});});hist=hist.filter(function(x){return Number(x.price)>=0;}).sort(function(a,b){return (Number(a.ts)||0)-(Number(b.ts)||0);});
+   var chart='';if(hist.length>1){var vals=hist.map(function(x){return Number(x.price)||0;}),mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),rg=mx-mn||1,pts=vals.map(function(v,i){return (18+i*564/(vals.length-1))+','+(140-(v-mn)/rg*105);}).join(' ');chart='<svg class="sg41-chart" viewBox="0 0 600 170" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="#D4AF37" stroke-width="3"/>'+vals.map(function(v,i){var xy=pts.split(' ')[i].split(',');return '<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="3" fill="#D4AF37"/>';}).join('')+'</svg>';}
+   var t='<div class="sg41-table-wrap"><table class="sg41-table"><thead><tr><th>تاریخ و ساعت</th><th>قیمت قبلی</th><th>قیمت جدید</th><th>تغییر</th><th>منبع</th></tr></thead><tbody>';hist.slice().reverse().forEach(function(x,i){var old=x.oldPrice!==undefined?Number(x.oldPrice):(hist[hist.length-i-2]?Number(hist[hist.length-i-2].price):0),now=Number(x.price)||0,d=now-old,src={torob:'ترب',basalam:'باسلام',manual:'دستی',import:'ورود اطلاعات',app:'برنامه'}[x.channel]||x.channel||'نامشخص';t+='<tr><td>'+E(x.date||'—')+(x.time?' · '+E(x.time):'')+'</td><td>'+M(old)+'</td><td><b>'+M(now)+'</b></td><td style="color:'+(d>0?'#C95D5D':d<0?'#32B875':'var(--text-2)')+'">'+(d>0?'▲':d<0?'▼':'—')+' '+(d?M(Math.abs(d)):'بدون تغییر')+'</td><td>'+E(src)+'</td></tr>';});t+='</tbody></table></div>';hp.innerHTML=chart+(hist.length?t:'<div style="padding:25px;text-align:center">تاریخچه قیمت ثبت نشده است.</div>');
+  }
+  if(op){var orders=S.orders.filter(function(o){return (o.products||[]).some(function(x){return (data.sku&&String(x.sku)===String(data.sku))||(!data.sku&&x.title===(data.title||data.name));});});var t='<div class="sg41-table-wrap"><table class="sg41-table"><thead><tr><th>ردیف</th><th>نام و نام خانوادگی</th><th>تاریخ و ساعت</th><th>قیمت خرید</th><th>تلفن</th><th>استان / شهر</th><th>عملیات</th></tr></thead><tbody>';orders.forEach(function(o,i){var p=(o.products||[]).find(function(x){return (data.sku&&String(x.sku)===String(data.sku))||(!data.sku&&x.title===(data.title||data.name));})||{};t+='<tr><td>'+F(i+1)+'</td><td>'+E(o.customer||'—')+'</td><td>'+E(DT(o))+'</td><td>'+M((Number(p.price)||0)*(Number(p.quantity)||1))+'</td><td dir="ltr">'+F(o.phone||'—')+'</td><td>'+E([o.province,o.city].filter(Boolean).join('، ')||'—')+'</td><td><button class="btn btn-outline btn-sm" onclick="window.viewOrder(\''+E(o.orderNum)+'\');window.closeProductDetail()">مشاهده سفارش</button></td></tr>';});t+='</tbody></table></div>';op.innerHTML=orders.length?t:'<div style="padding:25px;text-align:center">سفارشی برای این محصول ثبت نشده است.</div>';}
+  var infoTab=body.querySelector('.sg-prod-tab[data-tab="info"]');if(infoTab)infoTab.textContent='توضیحات و مشخصات';
+ };
+ var oldSelect=W.sgGallerySelect;if(typeof oldSelect==='function')W.sgGallerySelect=function(i){var im=$('sg-gallery-main');if(im){im.style.filter='blur(4px)';im.style.opacity='.4';}setTimeout(function(){oldSelect(i);var x=$('sg-gallery-main');if(x){x.style.filter='blur(0)';x.style.opacity='1';}},100);};
+ document.querySelectorAll('.table-container table').forEach(function(t){t.setAttribute('dir','rtl');});
+ console.log('[ShopGun 4.1] unified UX patch loaded');
+})();
+
 console.log('[ShopGun stability patch] loaded');
 })();
 </script>
